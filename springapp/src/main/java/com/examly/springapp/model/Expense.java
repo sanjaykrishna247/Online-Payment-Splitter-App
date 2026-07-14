@@ -19,7 +19,11 @@ public class Expense {
     private double amount; 
 
     @NotBlank 
-    private String category; 
+    private String category;  
+
+    private Long payerUserId;
+
+    private Long groupId;
 
     public Expense(){} 
     public Expense(String name,double amount,String category)
@@ -48,5 +52,12 @@ public class Expense {
     }   
 
     public double getAmount() {return amount;} 
-    public void setAmount(double amount){this.amount = amount;}
+    public void setAmount(double amount){this.amount = amount;} 
+    public Long getPayerUserId() { return payerUserId; }
+    public void setPayerUserId(Long payerUserId) {
+        this.payerUserId = payerUserId;
+    }
+
+    public Long getGroupId() { return groupId; }
+    public void setGroupId(Long groupId) { this.groupId = groupId; }
 }

@@ -49,10 +49,17 @@ public class ExpenseController {
             existing.setName(expense.getName());
             existing.setAmount(expense.getAmount()); 
             existing.setCategory(expense.getCategory()); 
-            Expense updated = expenseService.addExpense(existing); 
+            Expense updated = expenseService.addExpense(existing);
             return new ResponseEntity<>(updated,HttpStatus.OK);
 
         }
 
-    
+    @DeleteMapping("/expenses/{id}")
+    public ResponseEntity<Void> deleteExpense(@PathVariable Long id)
+    {
+        Expense existing = expenseService.getExpenseById(id);
+        if(existing==null) return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        expenseService.deleteExpense(id);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
 }

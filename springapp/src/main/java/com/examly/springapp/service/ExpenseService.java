@@ -26,7 +26,12 @@ public class ExpenseService {
     }
 
     public List<Expense> getExpensesByCategory(String category)
-    { 
+    {
         return expenseRepository.findByCategory(category);
+    }
+
+    public void deleteExpense(Long id)
+    {
+        expenseRepository.deleteById(id);
     }
 }
